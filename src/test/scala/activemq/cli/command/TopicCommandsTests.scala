@@ -71,6 +71,20 @@ class TopicCommandsTests {
   }
 
   @Test
+  def testRemoveTopicWithNameThatIsPrefixOfExistingTopic = {
+    assertEquals(info("Topic 'testTopic' added"), shell.executeCommand("add-topic --name testTopic").getResult)
+    assertEquals(warn("Topic 'testTop' does not exist"), shell.executeCommand("remove-topic --name testTop --force").getResult)
+    assertEquals(
+      """|  Topic Name  Enqueued  Dequeued
+         |  ----------  --------  --------
+         |  testTopic   0         0
+         |
+         |Total topics: 1""".stripMargin,
+      shell.executeCommand("list-topics --filter testTopic").getResult
+    )
+  }
+
+  @Test
   def testRemoveAllTopics = {
     assertEquals(info("Topic 'testTopic1' added"), shell.executeCommand("add-topic --name testTopic1").getResult)
     assertEquals(info("Topic 'testTopic2' added"), shell.executeCommand("add-topic --name testTopic2").getResult)

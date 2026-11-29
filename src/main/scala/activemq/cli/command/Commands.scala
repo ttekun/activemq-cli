@@ -85,7 +85,7 @@ abstract class Commands extends PrintStackTraceExecutionProcessor {
 
   def validateTopicExists(brokerViewMBean: BrokerViewMBean, topic: String): ObjectName = {
     brokerViewMBean.getTopics.filter(objectName ⇒
-      getDestinationKeyProperty(objectName).contains(replaceSpecialCharacters(topic))).headOption.getOrElse(
+      getDestinationKeyProperty(objectName).equals(replaceSpecialCharacters(topic))).headOption.getOrElse(
       throw new IllegalArgumentException(s"Topic '$topic' does not exist")
     )
   }
@@ -114,7 +114,7 @@ abstract class Commands extends PrintStackTraceExecutionProcessor {
   /** Gets the ObjectName for the given Queue. If the Queue does not exist, it is created first. */
   def getQueueObjectName(brokerViewMBean: BrokerViewMBean, queue: String): ObjectName = {
     brokerViewMBean.getQueues.filter(objectName ⇒
-      getDestinationKeyProperty(objectName).equals(queue)).headOption.getOrElse({
+      getDestinationKeyProperty(objectName).equals(replaceSpecialCharacters(queue))).headOption.getOrElse({
       brokerViewMBean.addQueue(queue)
       validateQueueExists(brokerViewMBean, queue)
     })
@@ -123,7 +123,7 @@ abstract class Commands extends PrintStackTraceExecutionProcessor {
   /** Gets the ObjectName for the given Topic. If the Topic does not exist, it is created first. */
   def getTopicObjectName(brokerViewMBean: BrokerViewMBean, topic: String): ObjectName = {
     brokerViewMBean.getTopics.filter(objectName ⇒
-      getDestinationKeyProperty(objectName).equals(topic)).headOption.getOrElse({
+      getDestinationKeyProperty(objectName).equals(replaceSpecialCharacters(topic))).headOption.getOrElse({
       brokerViewMBean.addTopic(topic)
       validateTopicExists(brokerViewMBean, topic)
     })

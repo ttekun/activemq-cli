@@ -171,7 +171,7 @@ class QueueCommands extends Commands {
           case Some("Consumers") ⇒ (row: Seq[Any]) ⇒ { "%015d".format(row(headers.indexOf("Consumers"))).asInstanceOf[String] }
           case Some("Enqueued") ⇒ (row: Seq[Any]) ⇒ { "%015d".format(row(headers.indexOf("Enqueued"))).asInstanceOf[String] }
           case Some("Dequeued") ⇒ (row: Seq[Any]) ⇒ { "%015d".format(row(headers.indexOf("Dequeued"))).asInstanceOf[String] }
-          case _ ⇒ (row: Seq[Any]) ⇒ { row(headers.indexOf("Queue Name" + 1)).asInstanceOf[String] }
+          case _ ⇒ (row: Seq[Any]) ⇒ { row(headers.indexOf("Queue Name")).asInstanceOf[String] }
         })(ActiveMQCLI.Config.getOptionalString(s"command.queues.order.direction") match {
           case Some("reverse") ⇒ Ordering[String].reverse
           case _               ⇒ Ordering[String]
